@@ -6060,8 +6060,8 @@ function aIN() {
 	}, this.aIg = function(pj, username, y6, a83, aId, elo, color, a0S, aIe, code) {
 		return {
 			pj: pj,
-			username: code ? __fx.nameFilter.filter(username) : "Player " + bI.fC.a3N(pj, 2),
-			aIk: __fx.nameFilter.filter(username),
+			username: code ? username : "Player " + bI.fC.a3N(pj, 2),
+			aIk: username,
 			y6: y6,
 			a83: a83,
 			aId: aId,
@@ -6299,7 +6299,7 @@ function aIP() {
 			aJu: ph.id ? bE.rC : bE.qT
 		}
 	}, this.y4 = function(player, y2) {
-		return (y2 ? "(" + (player.elo / 10).toFixed(1) + ") " : "") + player.username
+		return (y2 ? "(" + (player.elo / 10).toFixed(1) + ") " : "") + __fx.nameFilter.filter(player.username)
 	}, this.y5 = function(y6) {
 		return aJl[y6]
 	}, this.aJv = function(y6, a83) {
@@ -6355,7 +6355,7 @@ function aIS() {
 		aKC = null;
 
 	function aKF(qA, aKG, aKH) {
-		var pb = qA.username;
+		var pb = __fx.nameFilter.filter(qA.username);
 		return (pb += "   " + bq.ly.aK0(qA.y6, qA.a83, qA.aId)) + function(qA) {
 			qA = qA.a0S;
 			if (qA < 1e3) return "   Gold: " + qA;
@@ -6789,9 +6789,9 @@ function aIV() {
 	function aM4(ue, aIf) {
 		var qA = ue.aLy.qA;
 		ue.textContent = function(aIf, qA, ev) {
-				if (aIf.aM6) return aIf.aM6--, ev = 2 === qA.ph.id || (3 === qA.ph.id || 4 === qA.ph.id) && 0 !== ev, aIf.username + (ev ? " (" + aIf.aIr + ")" : "");
+				if (aIf.aM6) return aIf.aM6--, ev = 2 === qA.ph.id || (3 === qA.ph.id || 4 === qA.ph.id) && 0 !== ev, __fx.nameFilter.filter(aIf.username) + (ev ? " (" + __fx.nameFilter.filter(aIf.aIr) + ")" : "");
 				if (qA.ph.aK5) return "Redacted " + bI.fC.a3N(aIf.pj, 2);
-				return aIf.username
+				return __fx.nameFilter.filter(aIf.username)
 			}(aIf, qA, ue.aLy.ev), ue.style.color = bq.ly.y5(aIf.y6), ue.style.textShadow = 11 !== aIf.y6 ? "none" : "-1px -1px 0 lightgray,1px -1px 0 lightgray,-1px 1px 0 lightgray,1px 1px 0 lightgray", ue.style.textDecoration = bq.ly.y7(aIf) ?
 			"underline" : "none", aIf.y8 && (ue.style.textDecorationLine = "underline", ue.style.textDecorationStyle = "dotted"), ue.style.fontWeight = bq.ly.aJw(aIf.a83) ? "bold" : "inherit", ue.onclick = function(e) {
 				bq.yR.aLT(e, aIf)
@@ -14464,7 +14464,7 @@ function dU() {
 				a4y = [],
 				an4 = [];
 			loop: for (var aC = 0; aC < aE.l9; aC++)
-				if (null !== (a4z = bD.pf.pt(ah.a4x[aC]))) {
+				if (null !== (a4z = bD.pf.pt((aE.data.playerNamesData && aE.data.playerNamesData.length >= aE.l9 ? aE.data.playerNamesData : ah.a4x)[aC]))) {
 					for (g5 = a4y.length - 1; 0 <= g5; g5--)
 						if (a4z === a4y[g5]) {
 							an4[g5].push(aC), an3 = Math.max(an3, an4[g5].length);
