@@ -1,6 +1,6 @@
 import { definePatch } from "../modUtils.js";
 
-export default definePatch(({ replaceCode }) => {
+export default definePatch(({ replaceCode, replaceRawCode }) => {
 
     replaceCode(`function assignHumanNames() {
         var humanCount = playerCounts.gHumans;
@@ -24,34 +24,6 @@ export default definePatch(({ replaceCode }) => {
         for (i = 0; i < humanCount; i++) { displayNames[i] = rawNames[i] = __fx.nameFilter.filter(playerNamesData[i]); }
     }`)
 
-    replaceCode(`lobbyPlayers.createEntry = function (playerId, playerUsername, rankValue, levelValue, badgeValue, eloValue, colorValue, goldValue, ipHashValue, nameCode) {
-        return {
-            playerId: playerId,
-            playerUsername: nameCode ? playerUsername : "Player " + utils.base64.encode(playerId, 2),
-            rawUsername: playerUsername,
-            rankValue: rankValue,
-            levelValue: levelValue,
-            badgeValue: badgeValue,
-            eloValue: eloValue,
-            colorValue: colorValue,
-            goldValue: goldValue,
-            ipHashValue: ipHashValue
-        };
-    }`, `lobbyPlayers.createEntry = function (playerId, playerUsername, rankValue, levelValue, badgeValue, eloValue, colorValue, goldValue, ipHashValue, nameCode) {
-        return {
-            playerId: playerId,
-            playerUsername: nameCode ? __fx.nameFilter.filter(playerUsername) : "Player " + utils.base64.encode(playerId, 2),
-            rawUsername: __fx.nameFilter.filter(playerUsername),
-            rankValue: rankValue,
-            levelValue: levelValue,
-            badgeValue: badgeValue,
-            eloValue: eloValue,
-            colorValue: colorValue,
-            goldValue: goldValue,
-            ipHashValue: ipHashValue
-        };
-    }`)
-
     replaceCode(`function assignPresetNames() {
         var totalCount = playerCounts.gMaxPlayers;
         var displayNames = playerData.playerNames;
@@ -65,4 +37,16 @@ export default definePatch(({ replaceCode }) => {
         var playerNamesData = gameState.data.playerNamesData;
         for (var i = playerCounts.gHumans; i < totalCount; i++) { displayNames[i] = rawNames[i] = __fx.nameFilter.filter(playerNamesData[i]); }
     }`)
+
+    replaceRawCode(`loop:for(var i=0;i<game.humans;i++){tag=text.format.clanTag(playerData.rawPlayerNames[i]);if(tag!==null){`,
+        `loop:for(var i=0;i<game.humans;i++){tag=text.format.clanTag(game.data.playerNamesData&&game.data.playerNamesData.length>=game.humans?game.data.playerNamesData[i]:playerData.rawPlayerNames[i]);if(tag!==null){`)
+
+    replaceRawCode(`this.entryLabel=function(entry,showElo){return(showElo?"("+(entry.elo/10).toFixed(1)+") ":"")+entry.username}`,
+        `this.entryLabel=function(entry,showElo){return(showElo?"("+(entry.elo/10).toFixed(1)+") ":"")+__fx.nameFilter.filter(entry.username)}`)
+
+    replaceRawCode(`function entryTooltip(entry,isListed,keepState){var text=entry.username;text+=`,
+        `function entryTooltip(entry,isListed,keepState){var text=__fx.nameFilter.filter(entry.username);text+=`)
+
+    replaceRawCode(`return entry.username+(showOld?" ("+entry.oldName+")":"")}if(message.kind.anonymous){return"Redacted "+codec.base.encode(entry.id,2)}return entry.username}`,
+        `return __fx.nameFilter.filter(entry.username)+(showOld?" ("+__fx.nameFilter.filter(entry.oldName)+")":"")}if(message.kind.anonymous){return"Redacted "+codec.base.encode(entry.id,2)}return __fx.nameFilter.filter(entry.username)}`)
 })
