@@ -1,5 +1,5 @@
 const playerDataProperties = ["playerTerritories", "playerBalances", "rawPlayerNames"];
-const gameObjectProperties = ["playerId", "gIsTeamGame", "gHumans", "gLobbyMaxJoin", "gameState", "gIsSingleplayer",
+const gameObjectProperties = ["playerId", "gIsTeamGame", "gIsContest", "gHumans", "gLobbyMaxJoin", "gameState", "gIsSingleplayer",
     "gIsReplay", "gSelectableSpawn", "uiHidden"];
 const replayRecorderProperties = ["tickFlags", "tickCounts"];
 

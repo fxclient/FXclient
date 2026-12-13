@@ -2,7 +2,7 @@ import assets from '../assets.js';
 import ModUtils from '../modUtils.js';
 
 export default (/** @type {ModUtils} */ modUtils) => {
-    const { insertCode, waitForMinification } = modUtils
+    const { insertCode, waitForMinification, safeDictionary } = modUtils
 
     // Render win count
     insertCode(`var s = Math.floor((Device.a1.largeUIEnabled() ? 0.018 : 0.0137) * h___.hz);
@@ -13,12 +13,42 @@ export default (/** @type {ModUtils} */ modUtils) => {
 		ctx.fillText(clientInfo.gameVersion, h___.w, 0);
         /* here */`,
         `if (__fx.settings.displayWinCounter) {
-        const text = "Win count: " + __fx.wins.count;
-        const textLength = ctx.measureText(text).width;
+        const lines = __fx.wins.getDisplayLines();
         const size = Math.max(5, s);
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(text, ctx.canvas.width - textLength - size / 2, size * 2);
+        for (let i = 0; i < lines.length; i++) {
+            const text = lines[i];
+            const textLength = ctx.measureText(text).width;
+            ctx.fillText(text, ctx.canvas.width - textLength - size / 2, size * (2 + i * 1.3));
+        }
+        }`)
+
+    // Increment team and contest win counters on wins
+    insertCode(`this.eq = function () {
+        if (game.endState === 2) { announcer.showEvent(0, 59); return; }
+        /* here */
+        if (game.gGameType < 7) { onTeamWin(); return; }
+        if (game.gGameType === 8) { on1v1Win(); return; }
+        if (game.gGameType === 9) { onZombieWin(); return; }
+        onBRWin();
+    };
+    function on1v1Win() {
+        if (game.gIsObserver) { announcer.showEvent(game.winnerId, 3); }
+        else if (game.playerWon) { announcer.showEvent(game.winnerId, 2); }
+        else { announcer.showEvent(1 - game.playerId, 3); }
+        game.eloTracker.onWin(game.winnerId);
+    }
+    function onTeamWin() {
+        var colorIdx = teamMgr.teamColors[game.winningTeam];
+        var teamName = teamMgr.teamNames[colorIdx];
+        banner.show(__L([teamName]), 2, 1, 12);
+        announcer.pushNotice(0, __L([teamName]), 40, 0, colors.fg, colors.bg, -1, false);
+    }`,
+        `if (game.playerWon === 1 && !game.${safeDictionary.gIsSingleplayer} && !game.${safeDictionary.gIsReplay} && !game.gIsObserver) {
+            __fx.wins.recordWin(game.gGameType, !!game.${safeDictionary.gIsContest}, function (msg) {
+                announcer.pushNotice(0, msg, 40, 0, colors.fg, colors.bg, -1, false);
+            });
         }`)
 
     // Make the main canvas context have an alpha channel if a custom background is being used
