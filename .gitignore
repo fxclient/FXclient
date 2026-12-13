@@ -2,3 +2,6 @@
 node_modules
 game
 build
+.tmp
+release
+historyworklog.txt
