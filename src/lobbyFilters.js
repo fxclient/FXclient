@@ -14,6 +14,7 @@ export const gameOptions = [
     { value: ANY, label: "Any" },
     { value: "1v1", label: "1v1" },
     { value: "br", label: "Battle Royale" },
+    { value: "nfs", label: "No Full-Sending" },
     { value: "zombie", label: "Zombie" },
     { value: "team", label: "All Teams" }
 ].concat([2, 3, 4, 5, 6, 7].map(count => ({ value: "team" + count, label: count + " Teams" })));
@@ -60,7 +61,8 @@ export function getMapName(mapIndex) {
 
 export function getGameType(mode) {
     if (mode <= 6) return "team";
-    if (mode === 7 || mode === 10) return "br";
+    if (mode === 7) return "br";
+    if (mode === 10) return "nfs";
     if (mode === 8) return "1v1";
     if (mode === 9) return "zombie";
     return null;
@@ -76,7 +78,7 @@ export function describeGame({ map, mode, isContest }) {
     return (isContest ? "Contest: " : "") + getMapName(map)
         + (teamCount !== null ? " - " + teamCount + " Teams"
             : type === "br" ? " - Battle Royale" : type === "1v1" ? " - 1v1"
-                : type === "zombie" ? " - Zombie" : "");
+                : type === "zombie" ? " - Zombie" : type === "nfs" ? " - No Full-Sending" : "");
 }
 
 function matchesRule(rule, { map, mode, isContest }) {

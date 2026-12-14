@@ -250,7 +250,7 @@ export default definePatch(({ modifyCode, replaceCode }) => {
     }`);
 
     modifyCode(`this.addBorder = function(element, side, color) {
-        ${insert(`element.classList.toggle("fx-line", !color), element.classList.toggle("fx-box", !side || side === 5);`)}
+        ${insert(`if (!color || !side || side === 5) element.classList.toggle("fx-line", !color), element.classList.toggle("fx-box", !side || side === 5);`)}
         var value = this.toPx(sizes.borderWidth) + " solid " + (color || colors.white);
         /*...*/
     }`);

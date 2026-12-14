@@ -432,6 +432,8 @@ label.checkbox .checkmark:after {
 	box-shadow: inset 0 -0.16em 0 rgba(60, 255, 60, 0.85);
 }
 .fx-smooth .fx-lobby button > span, .fx-smooth .fx-lobby > :first-child > span { opacity: 0.8; }
+.fx-smooth .fx-lobby .fx-box[style*="min-width: 100%"] { overflow: hidden; }
+@media (hover: hover) { .fx-smooth .fx-lobby .fx-box[style*="min-width: 100%"] > div:hover { background-image: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)); } }
 .fx-smooth .fx-progress { overflow: hidden; background-color: rgba(0, 0, 0, 0.25); }
 .fx-smooth .fx-progress > div {
 	transition: width 0.5s linear;

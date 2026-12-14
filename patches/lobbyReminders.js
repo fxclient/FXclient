@@ -3,7 +3,7 @@ import { definePatch, insert } from "../modUtils.js";
 export default definePatch(({ matchCode, insertCode, modifyCode, matchRawCode }) => {
 
     const lobbyListParser = `this.parseLobbyRooms = function () {
-        var count = reader.read(4);
+        var count = reader.read(5);
         var rooms = new Array(count);
         for (var i = 0; i < count; i++) {
             rooms[i] = { lobbyRoomId: reader.read(13), lobbyRoomTimeLeft: reader.read(12), lobbyRoomPlayerCount: reader.read(16), lobbyRoomSpectatorCount: reader.read(16), lobbyRoomMaxPlayers: reader.read(10), lobbyRoomMap: reader.read(6), lobbyRoomMapSeed: reader.read(14), lobbyRoomMode: reader.read(4), lobbyRoomIsContest: reader.read(1) };
@@ -18,7 +18,7 @@ export default definePatch(({ matchCode, insertCode, modifyCode, matchRawCode })
             "lobbyRoomIsContest", "lobbyRoomTimeLeft"]
     })
 
-    matchCode(`var room = rooms[i];
+    matchCode(`var room = rooms[visibleRooms[i]];
         var card = cards[i];
         var isSelected = room.lobbyRoomId === lobbyManager.lobbyRooms.selectedId ? 1 + lobbyManager.lobbyRooms.observing : 0;
         var playerCount = lobbyManager.lobbyRooms.getPlayerCount(room);
