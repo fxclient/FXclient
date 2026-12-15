@@ -11,8 +11,8 @@ self.addEventListener('message', function (e) {
 
 self.addEventListener("fetch", (e) => {
   const url = e.request.url;
-  // Cache http and https only, skip unsupported chrome-extension:// and file://...
-  if (!(url.startsWith('http:') || url.startsWith('https:'))) {
+  // Only cache same-origin http/https requests so cross-origin map/API fetches are never broken or mis-cached
+  if (!(url.startsWith('http:') || url.startsWith('https:')) || !url.startsWith(self.location.origin)) {
     return;
   }
   e.respondWith(
@@ -24,8 +24,10 @@ self.addEventListener("fetch", (e) => {
         return r;
       }
       const response = await fetch(e.request);
-      console.log(`[Service Worker] Caching new resource: ${url}`);
-      cache.put(e.request, response.clone());
+      if (response && response.ok) {
+        console.log(`[Service Worker] Caching new resource: ${url}`);
+        cache.put(e.request, response.clone());
+      }
       return response;
     })(),
   );

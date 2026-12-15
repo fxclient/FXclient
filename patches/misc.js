@@ -96,6 +96,27 @@ export default definePatch(({ insertCode, modifyCode, replaceCode }) => {
     }`
   )
 
+  // Fix realistic map loading: avoid unreachable game.territorial.io and use local /maps/ when served locally
+  insertCode(
+    `function aUf() {
+      this.a0X = function (a5w, callback) {
+        /* here */
+        var aUy = new XMLHttpRequest();
+        aUy.open("GET", a5w);
+        aUy.responseType = "arraybuffer";
+        aUy.timeout = bV.aLL.tM.aUx;
+        /*...*/
+      };
+    }`,
+    `if (typeof a5w === "string") {
+      if (/^(localhost|127\\.0\\.0\\.1)$/.test(window.location.hostname) && /\\/maps\\/[^/]+\\.bin$/.test(a5w)) {
+        a5w = a5w.slice(a5w.indexOf("/maps/"));
+      } else {
+        a5w = a5w.replace("https://game.territorial.io/maps/", "https://territorial.io/maps/");
+      }
+    }`
+  )
+
   // for the custom lobby version
   try {
     modifyCode(`new a("⚔️<br>" + __L(), function() {
