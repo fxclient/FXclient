@@ -3281,8 +3281,10 @@ function a4P() {
 	var a52 = 0;
 	this.eq = function() {
 		var a5A;
-		2 === aE.a4i ? aO.a53(0, 59) : aE.lR < 7 ? (a5A = bj.lW[aE.a4Y], a5A = bj.a5C[a5A], aR.a5D(L(40, [a5A]), 2, 1, 12), aO.a3A(0, L(41, [a5A]), 40, 0, bE.qa, bE.qX, -1, !1)) : 8 === aE.lR ? (aE.hv ? aO.a53(aE.a58, 3) : aE.a4n ? aO.a53(aE.a58,
-			2) : aO.a53(1 - aE.fV, 3), aE.a59.a2z(aE.a58)) : 9 === aE.lR ? aO.a5E() : aO.a5F(aE.a58)
+		2 === aE.a4i ? aO.a53(0, 59) : (1 !== aE.a4n || aE.lT || aE.hu || aE.hv || __fx.wins.recordWin(aE.lR, !!aE.a39, function(msg) {
+			aO.a3A(0, msg, 40, 0, bE.qa, bE.qX, -1, !1)
+		}), aE.lR < 7 ? (a5A = bj.lW[aE.a4Y], a5A = bj.a5C[a5A], aR.a5D(L(40, [a5A]), 2, 1, 12), aO.a3A(0, L(41, [a5A]), 40, 0, bE.qa, bE.qX, -1, !1)) : 8 === aE.lR ? (aE.hv ? aO.a53(aE.a58, 3) : aE.a4n ? aO.a53(aE.a58, 2) : aO.a53(1 - aE
+			.fV, 3), aE.a59.a2z(aE.a58)) : 9 === aE.lR ? aO.a5E() : aO.a5F(aE.a58))
 	}, this.a4x = function(a4s) {
 		aE.il || 2 === aE.a4i && !a4s ? aI.oL(2700) : (a4s = a4s ? mk[0] : aE.a58, aI.o7(a4s, 2700, !1, 0))
 	}, this.a4o = function() {
@@ -10600,21 +10602,30 @@ function aWw() {
 	}, this.zq = function() {
 		ab.aNi(), aU.zq();
 		var fl = Math.floor((a1.a2.j1() ? .018 : .0137) * i.j2);
-		if (zr.font = bD.tp.vs(0, Math.max(5, fl)), bD.tp.textBaseline(zr, 0), bD.tp.textAlign(zr, 2), zr.fillStyle = bE.qa, zr.fillText(m.eC, i.j, 0), __fx.settings.displayWinCounter && (text = "Win count: " + __fx.wins.count, textLength = zr
-				.measureText(text).width, fl = Math.max(5, fl), zr.textAlign = "left", zr.textBaseline = "middle", zr.fillText(text, zr.canvas.width - textLength - fl / 2, 2 * fl)), aP.zq(vl), bb.zq(), ac.uo()) {
+		if (zr.font = bD.tp.vs(0, Math.max(5, fl)), bD.tp.textBaseline(zr, 0), bD.tp.textAlign(zr, 2), zr.fillStyle = bE.qa, zr.fillText(m.eC, i.j, 0), __fx.settings.displayWinCounter) {
+			var lines = __fx.wins.getDisplayLines(),
+				size = Math.max(5, fl);
+			zr.textAlign = "left", zr.textBaseline = "middle";
+			for (let i = 0; i < lines.length; i++) {
+				var text = lines[i],
+					textLength = zr.measureText(text).width;
+				zr.fillText(text, zr.canvas.width - textLength - size / 2, size * (2 + 1.3 * i))
+			}
+		}
+		if (aP.zq(vl), bb.zq(), ac.uo()) {
 			zr.imageSmoothingEnabled = !1;
-			var text = ac.up("territorial.io"),
-				textLength = .84 * aZl.j / text.width;
-			zr.setTransform(textLength, 0, 0, textLength, aZl.fs + .08 * aZl.j, aZl.fu), aak = aak || bD.p8.a8j(text, bD.p8.a8q, [0, 0, 0]);
+			var fl = ac.up("territorial.io"),
+				oO = .84 * aZl.j / fl.width;
+			zr.setTransform(oO, 0, 0, oO, aZl.fs + .08 * aZl.j, aZl.fu), aak = aak || bD.p8.a8j(fl, bD.p8.a8q, [0, 0, 0]);
 			for (var fs = -1; fs <= 1; fs += 2)
 				for (var fu = -1; fu <= 1; fu += 2) zr.drawImage(aak, fs, fu);
-			zr.drawImage(text, 0, 0), zr.imageSmoothingEnabled = !0;
-			var fl = ac.up("logo"),
-				aau = .6666 * textLength * text.height / fl.height,
+			zr.drawImage(fl, 0, 0), zr.imageSmoothingEnabled = !0;
+			var a3p = ac.up("logo"),
+				aau = .6666 * oO * fl.height / a3p.height,
 				oP = .5 * i.j,
-				oQ = aZl.fu + .5 * textLength * text.height - .5 * aau * fl.height;
-			zr.setTransform(aau, 0, 0, aau, oP - .6 * textLength * text.width, oQ), zr.drawImage(fl, 0, 0), zr.setTransform(aau, 0, 0, aau, oP + .6 * textLength * text.width - aau * fl.width, oQ), zr.drawImage(fl, 0, 0), zr.setTransform(1, 0, 0,
-				1, 0, 0), zr.imageSmoothingEnabled = !0
+				oQ = aZl.fu + .5 * oO * fl.height - .5 * aau * a3p.height;
+			zr.setTransform(aau, 0, 0, aau, oP - .6 * oO * fl.width, oQ), zr.drawImage(a3p, 0, 0), zr.setTransform(aau, 0, 0, aau, oP + .6 * oO * fl.width - aau * a3p.width, oQ), zr.drawImage(a3p, 0, 0), zr.setTransform(1, 0, 0, 1, 0, 0), zr
+				.imageSmoothingEnabled = !0
 		}
 	}
 }
