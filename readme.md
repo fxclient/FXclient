@@ -24,7 +24,7 @@ FX Client is the first Territorial.io client, offering a better User Interface a
 3. It makes game look cooler, by replacing default assets with new ones
 4. Displays your troop density and maximum troops
 5. Displays the density of players and bots
-6. Adds a "Clan" tab to the leaderboard, allowing you to easily see your clanmates, along with a "Rivals" tab to see how your clan compares to others
+6. Adds a "Clan" tab to the leaderboard, allowing you to easily see your clanmates, a "Rivals" tab to see how your clan compares to others, and a "Teams" tab to see your teammates
 7. Adds custom lobbies
 8. Hovering tooltip: makes the territory map information (normally visible on right click) be visible constantly (on hover)
 9. Adds a player list

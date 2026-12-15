@@ -489,7 +489,7 @@ const settingsManager = new (function () {
       for: "displayWinCounter",
       type: "checkbox",
       label: "Display win counter",
-      note: "The win counter tracks multiplayer solo wins (not in team games)",
+      note: "The win counter tracks multiplayer solo, team, and contest wins",
     },
     {
       type: "button",

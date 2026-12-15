@@ -90,8 +90,9 @@ async function patchGameCode() {
 		code: `if (game.a && sidebar.getTime() < 350) {/*...*/}`,
 		addToDictionary: ["game", "sidebar", "getTime"]
 	}, {
-		code: `this.gIsTeamGame = this.gGameType < 7 || this.gGameType === 9;`,
-		addToDictionary: ["gIsTeamGame", "gGameType"]
+		code: `this.gIsContest = this.data.isContest;
+			this.gIsTeamGame = this.gGameType < 7 || this.gGameType === 9;`,
+		addToDictionary: ["gIsContest", "gIsTeamGame", "gGameType"]
 	}, {
 		code: `strs[0]=__L();strs[1]=game.gIsSingleplayer?__L():__L();`,
 		addToDictionary: ["strs", "gIsSingleplayer"]
