@@ -1,6 +1,6 @@
 
-export const version = "0.6.40"
-export const lastUpdated = "December 10"
+export const version = "0.6.41"
+export const lastUpdated = "December 15"
 export const isSignificant = true
 
-export const changes = `Fixed inappropriate name hider causing desync in team games. (Merged pull request #65 by QZxV4)`
+export const changes = `The win counter now also tracks team game wins and contest wins. (Merged pull request #66 by Geauga)`
