@@ -69,7 +69,7 @@ function c2(c3) {
 function dR() {
 	this.e6 = 2, this.e7 = 1782, this.e8 = 0;
 	this.rVersion = 28, this.eC = "14 Dec 2026", this.eD = 0, this.eE = 2, this.dv = function() {
-		this.o = "2.17.19", this.eC = this.eC + " [" + this.o + "]", this.hostname = window.location.hostname.toLowerCase(), this.aA = 0 <= this.hostname.indexOf("territorial.io"), this.eG = 0 <= this.hostname.indexOf("github.io"), this.eH = 0 <=
+		this.o = "2.17.20", this.eC = this.eC + " [" + this.o + "]", this.hostname = window.location.hostname.toLowerCase(), this.aA = 0 <= this.hostname.indexOf("territorial.io"), this.eG = 0 <= this.hostname.indexOf("github.io"), this.eH = 0 <=
 			this.hostname.indexOf("game.territorial.io"), this.aB = function() {
 				try {
 					return window.self !== window.top
@@ -4720,9 +4720,9 @@ function cO() {
 			0 <= fo && (pe += (pe ? "  " : "") + aCC[aC] + " " + Math.floor(fo / 60) + ":" + aCO(fo % 60))
 		}
 		return pe
-	}, this.zq = function(fu) {
-		zs && (zr.lineWidth = 1 + Math.floor(a1b / 15), zr.translate(i.j - a1b, fu + a1a), zr.rotate(-Math.PI / 2), zr.fillStyle = bE.qa, zr.fillRect(0, 0, a1a, a1b), zr.strokeStyle = bE.qR, zr.strokeRect(0, 0, a1a, a1b + 10), zr.fillStyle = bE
-			.qR, zr.font = aCB, bD.tp.textBaseline(zr, 1), bD.tp.textAlign(zr, 1), zr.fillText(zs, Math.floor(a1a / 2), Math.floor(.59 * a1b)), zr.setTransform(1, 0, 0, 1, 0, 0))
+	}, this.zq = function() {
+		zs && (zr.lineWidth = 1 + Math.floor(a1b / 15), zr.translate(i.j - a1b, Math.floor(.5 * (i.k + a1a))), zr.rotate(-Math.PI / 2), zr.fillStyle = bE.qa, zr.fillRect(0, 0, a1a, a1b), zr.strokeStyle = bE.qR, zr.strokeRect(0, 0, a1a, a1b + 10),
+			zr.fillStyle = bE.qR, zr.font = aCB, bD.tp.textBaseline(zr, 1), bD.tp.textAlign(zr, 1), zr.fillText(zs, Math.floor(a1a / 2), Math.floor(.59 * a1b)), zr.setTransform(1, 0, 0, 1, 0, 0))
 	}
 }
 
@@ -10551,7 +10551,7 @@ function aXE() {
 }
 
 function aWw() {
-	var aak, aal, aZl, v3, aam, vl = 0;
+	var aak, aal, aZl, v3, aam;
 	this.aOL = new wZ, aZl = new us([.45, .27], [.5, .5], 2 / 3), aal = [new x("⚔️<br>" + L(412), function() {
 			__fx.isCustomLobbyVersion ? alert("This version is for use with custom lobbies only. For normal multiplayer, use the version at https://fxclient.github.io/FXclient/") : aan(0)
 		}, __fx.isCustomLobbyVersion ? "rgba(50, 50, 50, 0.6)" : bE.r3), new x("🗡️<br>" + L(394), function() {
@@ -10593,7 +10593,7 @@ function aWw() {
 			xK = aZl.fu + xK + 3 * gap,
 			j = .5 * (aZl.j - gap) - aF8,
 			aF8 = aZl.j - 2 * aF8 - aar - gap,
-			aF8 = (bD.tp.wq(v3.e, fs, xK, aF8, aar), bD.tp.wq(aal[4].button, fs + aF8 + gap, xK, aar, aar), vl = xK, .5 * (aZl.fu + aZl.k - (xK += aar + gap) - gap));
+			aF8 = (bD.tp.wq(v3.e, fs, xK, aF8, aar), bD.tp.wq(aal[4].button, fs + aF8 + gap, xK, aar, aar), .5 * (aZl.fu + aZl.k - (xK += aar + gap) - gap));
 		bD.tp.wq(aal[0].button, fs, xK, j, aF8), bD.tp.wq(aal[1].button, fs + j + gap, xK, j, aF8), bD.tp.wq(aal[2].button, fs, xK + aF8 + gap, j, aF8), bD.tp.wq(aal[3].button, fs + j + gap, xK + aF8 + gap, j, aF8);
 		bD.tp.wq(aal[5].button, fs, xK + aF8 * 2 + gap * 2, j * 2 + gap, aF8 / 3);
 		bD.tp.wq(aal[6].button, fs, xK + aF8 * 2.33 + gap * 3, j * 2 + gap, aF8 / 3);
@@ -10612,7 +10612,7 @@ function aWw() {
 				zr.fillText(text, zr.canvas.width - textLength - size / 2, size * (2 + 1.3 * i))
 			}
 		}
-		if (aP.zq(vl), bb.zq(), ac.uo()) {
+		if (aP.zq(), bb.zq(), ac.uo()) {
 			zr.imageSmoothingEnabled = !1;
 			var fl = ac.up("territorial.io"),
 				oO = .84 * aZl.j / fl.width;
