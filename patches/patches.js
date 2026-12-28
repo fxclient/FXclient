@@ -8,9 +8,9 @@ export default (/** @type {ModUtils} */ modUtils) => {
     insertCode(`var s = Math.floor((Device.a1.largeUIEnabled() ? 0.018 : 0.0137) * h___.hz);
 		ctx.font = Util.qd.sS(0, Math.max(5, s));
 		Util.qd.textBaseline(ctx, 0);
-		Util.qd.textAlign(ctx, 2);
+		Util.qd.textAlign(ctx, 1);
 		ctx.fillStyle = Colors.nl;
-		ctx.fillText(clientInfo.gameVersion, h___.w, 0);
+		ctx.fillText(clientInfo.gameVersion, Math.floor(0.5 * h___.w), 0);
         /* here */`,
         `if (__fx.settings.displayWinCounter) {
         const lines = __fx.wins.getDisplayLines();
@@ -20,7 +20,7 @@ export default (/** @type {ModUtils} */ modUtils) => {
         for (let i = 0; i < lines.length; i++) {
             const text = lines[i];
             const textLength = ctx.measureText(text).width;
-            ctx.fillText(text, ctx.canvas.width - textLength - size / 2, size * (2 + i * 1.3));
+            ctx.fillText(text, ctx.canvas.width - textLength - size / 2, size * (6.5 + i * 1.3));
         }
         }`)
 
